@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>電子喜帖</title>
+<meta name="claude:search" content="A mobile-first one-page wedding invitation template (電子喜帖). Sections: hero photo, invitation message, live countdown, wedding party time and venue with Google Calendar and Maps buttons, photo gallery with lightbox, RSVP link and phone call button, footer monogram. Warm cream, tea-brown and sage green Korean-minimal style with floating petals. All content lives in one WEDDING_CONFIG object.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7F2;--main:#B08968;--accent:#84A59D;--text:#3D352E;
+--serif:'Noto Serif TC','Songti TC','PMingLiU',serif;--sans:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+--tint:color-mix(in srgb,var(--main) 9%,var(--bg));--line:color-mix(in srgb,var(--main) 30%,transparent);--mute:color-mix(in srgb,var(--text) 68%,var(--bg));
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.9 var(--sans);-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}
+.serif{font-family:var(--serif)}
+/* Hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;background:linear-gradient(160deg,var(--accent),var(--main))}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 22s ease-out both}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,30,22,.38),rgba(40,30,22,.2) 45%,rgba(40,30,22,.6))}
+.hero-c{position:relative;padding:0 24px;animation:rise 1.6s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.kicker{font:300 12px var(--serif);letter-spacing:.5em;margin-right:-.5em;opacity:.9}
+.names{font:300 clamp(34px,10.5vw,54px)/1.3 var(--serif);letter-spacing:.14em;margin:22px 0 6px}
+.names i{display:block;font:300 22px var(--serif);font-style:normal;margin:4px 0;opacity:.85}
+.en{font:300 13px var(--serif);letter-spacing:.3em;opacity:.85}
+.hdate{margin-top:30px;font:400 17px var(--serif);letter-spacing:.2em;padding:10px 0;border-top:1px solid rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.5);display:inline-block;min-width:210px}
+.hint{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));font-size:12px;letter-spacing:.3em;opacity:.9}
+.hint::after{content:"";display:block;width:1px;height:34px;background:#fff;margin:10px auto 0;transform-origin:top;animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.music{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;z-index:30;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(60,45,35,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.music svg{width:20px;height:20px}.music.on svg{animation:spin 5s linear infinite}
+.music .x{opacity:1}.music.on .x{opacity:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.music:focus-visible,.btn:focus-visible,.lb button:focus-visible,.gal button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* Sections */
+.sec{padding:76px 26px}.sec.alt{background:var(--tint)}
+.in{max-width:520px;margin:0 auto;text-align:center}
+.h{font:400 24px/1.5 var(--serif);letter-spacing:.2em;margin-right:-.2em;color:var(--main)}
+.sub{font:300 12px var(--serif);letter-spacing:.3em;color:var(--accent);margin:2px 0 34px}
+.orn{width:56px;height:1px;background:var(--main);margin:0 auto 30px;position:relative}
+.orn::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;background:var(--bg);border:1px solid var(--main);transform:translateX(-50%) rotate(45deg)}
+.alt .orn::after{background:var(--tint)}
+.msg p{font:300 15.5px/2.3 var(--serif);letter-spacing:.06em}
+.msg .gap{height:18px}
+.fam{margin-top:44px;display:grid;gap:18px;font-family:var(--serif)}
+.fam div{display:flex;justify-content:center;align-items:baseline;gap:12px;flex-wrap:wrap}
+.fam small{font-size:12px;color:var(--mute);letter-spacing:.2em}
+.fam b{font-weight:400;font-size:17px;letter-spacing:.2em}
+.fam .p{letter-spacing:.1em}
+.sig{margin-top:34px;font:400 14px var(--serif);letter-spacing:.4em;color:var(--main)}
+/* Countdown */
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cd div{background:var(--bg);border:1px solid var(--line);border-radius:100px 100px 14px 14px;padding:22px 0 14px}
+.cd b{display:block;font:300 30px/1.1 var(--serif);color:var(--text);font-variant-numeric:tabular-nums}
+.cd span{font-size:11px;letter-spacing:.2em;color:var(--mute)}
+.thanks{font:300 17px/2.2 var(--serif);letter-spacing:.12em;color:var(--main)}
+/* Venue */
+.bigdate{font:300 44px/1.1 var(--serif);color:var(--text);letter-spacing:.06em}
+.bigdate small{display:block;font-size:14px;letter-spacing:.35em;color:var(--accent);margin-top:10px}
+.sch{margin:28px 0 8px;display:flex;justify-content:center;gap:0}
+.sch div{flex:1;max-width:170px;padding:6px 10px;border-left:1px solid var(--line)}
+.sch div:first-child{border-left:0}
+.sch small{display:block;font-size:12px;color:var(--mute);letter-spacing:.2em}
+.sch b{font:400 26px var(--serif);letter-spacing:.05em}
+.venue{margin:34px 0 26px}
+.venue h3{font:600 20px var(--serif);letter-spacing:.14em}
+.venue p{color:var(--mute);margin-top:4px}
+.info{text-align:left;display:grid;gap:12px;margin-bottom:30px}
+.info div{display:flex;gap:14px;background:var(--bg);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.info i{font-style:normal;font-size:22px;line-height:1.6}
+.info b{display:block;font:600 14px var(--serif);letter-spacing:.12em}
+.info span{font-size:13.5px;color:var(--mute);line-height:1.8}
+.btns{display:grid;gap:12px}
+.btn{display:block;padding:15px 18px;border-radius:999px;text-decoration:none;font:500 15px var(--sans);letter-spacing:.15em;background:var(--main);color:#fff;border:1px solid var(--main);cursor:pointer;transition:transform .2s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn.o{background:transparent;color:var(--main)}
+.btn.g{background:var(--accent);border-color:var(--accent)}
+@media(hover:hover){.btn:hover{background:var(--text);border-color:var(--text);color:#fff}}
+/* Gallery */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal button{padding:0;border:0;background:var(--tint);border-radius:12px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/4}
+.gal button.wide{grid-column:span 2;aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+@media(hover:hover){.gal button:hover img{transform:scale(1.05)}}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(30,23,18,.94);display:none;place-items:center}
+.lb.open{display:grid;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.lb img{max-width:94vw;max-height:80vh;border-radius:6px;object-fit:contain}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;padding:14px;line-height:1}
+.lb .c{top:calc(env(safe-area-inset-top,0px) + 6px);right:6px}.lb .p{left:2px;top:50%}.lb .n{right:2px;top:50%}
+.lb .t{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);color:#fff;opacity:.75;font-size:13px;letter-spacing:.2em}
+/* RSVP + footer */
+.ddl{display:inline-block;font:400 16px var(--serif);letter-spacing:.12em;padding:8px 22px;border:1px dashed var(--main);border-radius:999px;margin-bottom:26px}
+.contact{margin-top:26px;color:var(--mute);font-size:14px}
+footer{padding:64px 24px calc(48px + env(safe-area-inset-bottom,0px));text-align:center;background:var(--text);color:var(--bg)}
+.logo{font:300 40px var(--serif);letter-spacing:.2em;margin-right:-.2em}
+.logo span{color:var(--main);font-size:26px;margin:0 6px}
+footer p{font:300 14px var(--serif);letter-spacing:.35em;margin:16px -.35em 0 0;opacity:.85}
+footer small{display:block;margin-top:30px;font-size:11px;opacity:.45;letter-spacing:.1em}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease;transition-delay:var(--d,0s)}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero img,.hero-c,.music.on svg,.hint::after{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<script>
+/* ============================================================
+ *  WEDDING_CONFIG ── 客製化只需要修改這個物件（其餘程式碼請勿更動）
+ *  每一對新人：複製本檔 → 修改下方資料 → 上傳到 GitHub Pages 即可
+ * ============================================================ */
+const WEDDING_CONFIG = {
+
+  /* ---------- 1. 主題配色 ----------
+   * theme：一鍵切換預設主題 → "cream"（奶茶棕）｜"blush"（柔霧粉）｜"forest"（森林綠）
+   * customColors：想完全自訂時填入色碼，會覆蓋主題（不需要就留空物件 {}）
+   *   可用欄位：bg 背景色、main 主色、accent 點綴色、text 文字色
+   */
+  theme: "cream",
+  customColors: {},
+  themes: {
+    cream:  { bg: "#FAF7F2", main: "#B08968", accent: "#84A59D", text: "#3D352E" },
+    blush:  { bg: "#FBF4F2", main: "#C48B88", accent: "#8E9F8B", text: "#43332F" },
+    forest: { bg: "#F6F5EF", main: "#6F8F7B", accent: "#C0976B", text: "#2F3A33" }
+  },
+
+  /* ---------- 2. 新人資料 ---------- */
+  groom: { zh: "邱博鈞", en: "Po-Chun" },   // 新郎：中文名、英文名（英文名首字母會用在頁尾 Logo）
+  bride: { zh: "莊宜芝", en: "Yi-Chih" },   // 新娘
+  pageTitle: "邱博鈞 & 莊宜芝 婚禮派對",    // 瀏覽器分頁標題
+
+  /* ---------- 3. 婚禮日期與時間 ----------
+   * date 格式：YYYY-MM-DD；時間格式：24 小時制 HH:MM
+   * checkIn 賓客入席、start 開席、end 預計散場（加入行事曆用）
+   */
+  date: "2027-05-22",
+  timezone: "Asia/Taipei",     // Google 行事曆使用的時區
+  tzOffset: "+08:00",          // 倒數計時使用的 UTC 偏移（台灣 +08:00）
+  mealType: "晚宴",            // 「午宴」或「晚宴」
+  checkIn: "18:00",
+  checkInLabel: "賓客報到",   // 時間軸左側的文字
+  startLabel: "派對開始",     // 時間軸右側的文字
+  kicker: "WEDDING PARTY",    // 封面小標（正式婚宴可改回 THE WEDDING OF）
+  venueTitle: "派對時間與地點",
+  start: "18:30",
+  end: "21:30",
+
+  /* ---------- 4. 首屏 Hero ----------
+   * heroImage：滿版婚紗照網址（建議直式或 4:5～16:9、寬度 1600px 以上）
+   * heroOverlay：遮罩深淺 0～1（數字越大，文字越清楚）
+   */
+  heroImage: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80",
+  heroOverlay: 1,
+  scrollHint: "下滑開啟喜帖",
+
+  /* ---------- 5. 背景音樂 ----------
+   * musicUrl：mp3 網址（留空 "" 或 showMusicButton 設為 false 即隱藏按鈕）
+   * 目前為示範音檔，請換成您擁有授權的音樂
+   */
+  showMusicButton: true,
+  musicUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+
+  /* ---------- 6. 邀請語 ----------
+   * message：每個項目一段；空字串 "" 代表段落間距
+   * families：家長／新人署名；派對形式請保持空陣列 []，整區就不會顯示
+   （需要時可加入 { side: "男方", parents: "○○．○○", role: "長男", name: "○○" }）
+   * signature：結尾敬邀語
+   */
+  inviteTitle: "誠摯邀請",
+  message: [
+    "我們想把婚禮，辦成一場輕鬆自在的派對。",
+    "沒有繁瑣的儀式，只有美食、音樂與笑聲，",
+    "還有一路陪伴我們的你。",
+    "",
+    "誠摯邀請您，",
+    "與我們一同分享這份幸福與喜悅。"
+  ],
+  families: [
+    
+    
+  ],
+  signature: "敬邀",
+
+  /* ---------- 7. 倒數計時 ---------- */
+  countdownTitle: "距離婚禮還有",
+  afterMessage: "感謝各位親友的蒞臨與祝福",   // 婚禮結束後顯示
+
+  /* ---------- 8. 婚宴場地與交通 ----------
+   * info：可任意增減項目，icon 可放 emoji
+   */
+  venue: {
+    name: "雅悅婚宴會館",
+    hall: "3F 繁花廳",
+    address: "台北市信義區松高路 12 號",
+    mapsQuery: "",   // 留空＝用地址導航；若要指定店名可填例如「雅悅婚宴會館 台北」
+    info: [
+      { icon: "🚗", title: "停車資訊", text: "會館地下 B1～B3 停車場，憑停車券可享 4 小時免費停車。" },
+      { icon: "🚇", title: "捷運", text: "搭乘捷運至「市政府站」，從 2 號出口步行約 5 分鐘。" },
+      { icon: "🚌", title: "公車", text: "搭乘 20、126 路公車至「松高路口站」下車即達。" },
+      { icon: "👗", title: "派對穿著", text: "輕鬆時尚即可，歡迎穿上你最喜歡的一套！" }
+    ]
+  },
+  calendarTitle: "邱博鈞 & 莊宜芝 婚禮派對",
+  calendarNote: "誠摯期待您的蒞臨！",
+  calendarBtn: "加入 Google 行事曆",
+  mapBtn: "開啟 Google Maps 導航",
+
+  /* ---------- 9. 相簿（建議 4～6 張，第 1 張會放大呈現） ---------- */
+  galleryTitle: "婚紗相簿",
+  gallery: [
+    { src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80", alt: "婚紗照 1" },
+    { src: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80", alt: "婚紗照 2" },
+    { src: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80", alt: "婚紗照 3" },
+    { src: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80", alt: "婚紗照 4" },
+    { src: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80", alt: "婚紗照 5" }
+  ],
+
+  /* ---------- 10. 出席回覆 RSVP ---------- */
+  rsvp: {
+    deadline: "2027-04-22",                         // 回覆截止日
+    note: "為了替您準備座位，煩請於期限前回覆。",
+    formUrl: "https://forms.gle/your-form-id",      // Google 表單網址
+    btn: "填寫出席意願表單",
+    contactName: "新郎 博鈞",
+    phone: "0912-345-678"                           // 聯絡電話（點擊可直接撥打）
+  },
+
+  /* ---------- 11. 頁尾 ---------- */
+  footerText: "期待與您相見",
+  credit: "Made with love"   // 不需要可留空 ""
+};
+
+/* ============================================================
+ *  以下為渲染程式，請勿修改
+ * ============================================================ */
+(function(){
+const C = WEDDING_CONFIG, $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const enc = encodeURIComponent, WK = ["日","一","二","三","四","五","六"];
+const col = Object.assign({}, C.themes[C.theme] || C.themes.cream, C.customColors || {});
+const root = document.documentElement.style;
+["bg","main","accent","text"].forEach(k => col[k] && root.setProperty("--" + k, col[k]));
+document.title = C.pageTitle;
+
+const [Y, M, D] = C.date.split("-").map(Number);
+const wk = new Date(Y, M - 1, D).getDay();
+const pad = n => String(n).padStart(2, "0");
+const fmtLong = s => { const [y,m,d] = s.split("-").map(Number); return `${y} 年 ${m} 月 ${d} 日（${WK[new Date(y,m-1,d).getDay()]}）`; };
+
+/* 圖片載入失敗時，改用柔和的雙環插畫佔位 */
+const ph = i => "data:image/svg+xml;utf8," + enc(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${i%2?col.main:col.accent}" stop-opacity=".4"/><stop offset="1" stop-color="${col.bg}"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><g fill="none" stroke="${col.main}" stroke-width="2" opacity=".75"><circle cx="178" cy="240" r="42"/><circle cx="222" cy="240" r="42"/></g></svg>`);
+const safe = (img, i) => { img.onerror = () => { img.onerror = null; img.src = ph(i); }; };
+
+/* 版面 */
+const V = C.venue, R = C.rsvp;
+const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + enc(V.mapsQuery || V.address);
+const t6 = s => s.replace(":", "") + "00", d8 = C.date.replace(/-/g, "");
+const calUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + enc(C.calendarTitle) +
+  `&dates=${d8}T${t6(C.checkIn)}/${d8}T${t6(C.end)}&ctz=${enc(C.timezone)}` +
+  "&details=" + enc(C.calendarNote) + "&location=" + enc(`${V.name} ${V.hall}，${V.address}`);
+const ini = s => (s || "").trim().charAt(0).toUpperCase();
+
+document.body.insertAdjacentHTML("beforeend", `
+<canvas id="fx" aria-hidden="true"></canvas>
+<button class="music" id="music" aria-label="播放或暫停背景音樂" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="x" d="M3 3l18 18"/></svg>
+</button>
+
+<header class="hero"><img id="heroImg" alt="" fetchpriority="high"><div class="veil" id="veil"></div>
+  <div class="hero-c">
+    <p class="kicker">${esc(C.kicker)}</p>
+    <h1 class="names">${esc(C.groom.zh)}<i>&amp;</i>${esc(C.bride.zh)}</h1>
+    <p class="en">${esc(C.groom.en)} &amp; ${esc(C.bride.en)}</p>
+    <p class="hdate">${Y} . ${pad(M)} . ${pad(D)}　${C.mealType}</p>
+  </div>
+  <a class="hint" href="#invite" style="color:#fff;text-decoration:none">${esc(C.scrollHint)}</a>
+</header>
+
+<section class="sec" id="invite"><div class="in">
+  <div class="rv"><h2 class="h">${esc(C.inviteTitle)}</h2><p class="sub">INVITATION</p><div class="orn"></div></div>
+  <div class="msg rv">${C.message.map(l => l ? `<p>${esc(l)}</p>` : '<div class="gap"></div>').join("")}</div>
+  <div class="fam rv">${C.families.map(f => `<div><small>${esc(f.side)}</small><span class="p">${esc(f.parents)}</span><small>${esc(f.role)}</small><b>${esc(f.name)}</b></div>`).join("")}</div>
+  <p class="sig rv">${esc(C.signature)}</p>
+</div></section>
+
+<section class="sec alt"><div class="in">
+  <div class="rv"><h2 class="h">${esc(C.countdownTitle)}</h2><p class="sub">COUNTDOWN</p></div>
+  <div id="cd" class="cd rv"></div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div class="rv"><h2 class="h">${esc(C.venueTitle)}</h2><p class="sub">TIME &amp; VENUE</p><div class="orn"></div></div>
+  <div class="bigdate rv">${Y}.${pad(M)}.${pad(D)}<small>星期${WK[wk]}　${C.mealType}</small></div>
+  <div class="sch rv"><div><small>${esc(C.checkInLabel)}</small><b>${C.checkIn}</b></div><div><small>${esc(C.startLabel)}</small><b>${C.start}</b></div></div>
+  <div class="venue rv"><h3>${esc(V.name)}</h3><p>${esc(V.hall)}</p><p>${esc(V.address)}</p></div>
+  <div class="info rv">${V.info.map(x => `<div><i>${x.icon}</i><p><b>${esc(x.title)}</b><span>${esc(x.text)}</span></p></div>`).join("")}</div>
+  <div class="btns rv"><a class="btn" href="${calUrl}" target="_blank" rel="noopener">${esc(C.calendarBtn)}</a><a class="btn o" href="${mapsUrl}" target="_blank" rel="noopener">${esc(C.mapBtn)}</a></div>
+</div></section>
+
+<section class="sec alt"><div class="in">
+  <div class="rv"><h2 class="h">${esc(C.galleryTitle)}</h2><p class="sub">GALLERY</p></div>
+  <div class="gal rv" id="gal"></div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div class="rv"><h2 class="h">出席回覆</h2><p class="sub">RSVP</p><div class="orn"></div></div>
+  <p class="rv">${esc(R.note)}</p>
+  <p class="rv" style="margin:18px 0 0"><span class="ddl">請於 ${fmtLong(R.deadline)}前回覆</span></p>
+  <div class="btns rv"><a class="btn g" href="${esc(R.formUrl)}" target="_blank" rel="noopener">${esc(R.btn)}</a></div>
+  <p class="contact rv">也可直接聯絡 ${esc(R.contactName)}</p>
+  <div class="btns rv" style="margin-top:10px"><a class="btn o" href="tel:${esc(R.phone.replace(/[^\d+]/g, ""))}">撥打電話　${esc(R.phone)}</a></div>
+</div></section>
+
+<footer><div class="logo rv">${ini(C.groom.en)}<span>&amp;</span>${ini(C.bride.en)}</div><p class="rv">${esc(C.footerText)}</p>${C.credit ? `<small>${esc(C.credit)}</small>` : ""}</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="相片檢視">
+  <button class="c" aria-label="關閉">×</button><button class="p" aria-label="上一張">‹</button><img id="lbImg" alt=""><button class="n" aria-label="下一張">›</button><span class="t" id="lbT"></span>
+</div>`);
+
+/* 沒有填寫家長署名時（派對形式），隱藏署名區 */
+if (!C.families.length) { document.querySelector(".fam").remove(); document.querySelector(".sig").remove(); }
+
+/* Hero 圖與遮罩 */
+const hi = $("heroImg"); safe(hi, 0); hi.src = C.heroImage;
+$("veil").style.opacity = C.heroOverlay;
+
+/* 相簿 + Lightbox */
+const G = C.gallery, gal = $("gal"), lb = $("lb"), lbImg = $("lbImg");
+G.forEach((p, i) => {
+  const b = document.createElement("button");
+  if (G.length % 2 && i === 0) b.className = "wide";
+  b.setAttribute("aria-label", "放大檢視：" + p.alt);
+  const im = new Image(); im.alt = p.alt; im.loading = "lazy"; safe(im, i); im.src = p.src;
+  b.appendChild(im); b.onclick = () => open(i); gal.appendChild(b);
+});
+let cur = 0;
+function show(i) { cur = (i + G.length) % G.length; lbImg.alt = G[cur].alt; safe(lbImg, cur); lbImg.src = G[cur].src; $("lbT").textContent = `${cur + 1} / ${G.length}`; }
+function open(i) { show(i); lb.classList.add("open"); }
+const close = () => lb.classList.remove("open");
+lb.querySelector(".c").onclick = close;
+lb.querySelector(".p").onclick = () => show(cur - 1);
+lb.querySelector(".n").onclick = () => show(cur + 1);
+lb.onclick = e => { if (e.target === lb) close(); };
+document.addEventListener("keydown", e => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+let sx = 0; lb.addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true });
+lb.addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); });
+
+/* 倒數計時 */
+const target = new Date(`${C.date}T${C.start}:00${C.tzOffset}`).getTime(), cd = $("cd");
+function tick() {
+  const s = Math.floor((target - Date.now()) / 1000);
+  if (s <= 0) { cd.className = "thanks rv on"; cd.style.display = "block"; cd.textContent = C.afterMessage; return clearInterval(timer); }
+  const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+  cd.innerHTML = ["天", "時", "分", "秒"].map((u, i) => `<div><b>${pad(v[i])}</b><span>${u}</span></div>`).join("");
+}
+const timer = setInterval(tick, 1000); tick();
+
+/* 背景音樂 */
+const mb = $("music");
+if (C.showMusicButton && C.musicUrl) {
+  mb.hidden = false;
+  const au = new Audio(C.musicUrl); au.loop = true;
+  mb.onclick = () => { if (au.paused) au.play().then(() => mb.classList.add("on")).catch(() => {}); else { au.pause(); mb.classList.remove("on"); } };
+}
+
+/* 滾動淡入 */
+const rvs = document.querySelectorAll(".rv");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: .15 });
+  rvs.forEach(el => io.observe(el));
+} else rvs.forEach(el => el.classList.add("on"));
+
+/* 花瓣與微光粒子 */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const cv = $("fx"), cx = cv.getContext("2d"); let W, H;
+  const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+  size(); addEventListener("resize", size);
+  const cs = [col.main, col.accent, "#ffffff"];
+  const mk = init => ({ x: Math.random() * W, y: init ? Math.random() * H : -20, r: 3 + Math.random() * 5, v: .3 + Math.random() * .6, w: Math.random() * 6, a: Math.random() * 6, s: .01 + Math.random() * .02, c: cs[Math.random() * 3 | 0], g: Math.random() < .35 });
+  const ps = Array.from({ length: innerWidth < 600 ? 18 : 30 }, () => mk(true));
+  (function loop() {
+    cx.clearRect(0, 0, W, H);
+    ps.forEach((p, i) => {
+      p.y += p.v; p.w += p.s; p.a += .015; p.x += Math.sin(p.w) * .6;
+      if (p.y > H + 20) ps[i] = mk(false);
+      cx.globalAlpha = p.g ? .5 : .38; cx.fillStyle = p.c;
+      if (p.g) { const g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.4); g.addColorStop(0, "rgba(255,244,224,.9)"); g.addColorStop(1, "rgba(255,244,224,0)"); cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, p.r * 2.4, 0, 6.3); cx.fill(); }
+      else { cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.beginPath(); cx.ellipse(0, 0, p.r, p.r * .55, 0, 0, 6.3); cx.fill(); cx.restore(); }
+    });
+    requestAnimationFrame(loop);
+  })();
+}
+})();
+</script>
+</body>
+</html>
